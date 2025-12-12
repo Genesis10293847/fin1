@@ -1,0 +1,43 @@
+<div style="text-align:center; margin-top:20px;">
+  <h1>{{ title() }}</h1>
+  <!-- Add Student Area-->
+  <div style="padding: 2px; margin: 2px;">
+    <input type="text" [value]="studentName()" (input)="studentName.set($any($event.target).value)" placeholder="Name">
+    <br>
+    <input type="number" [value]="studentAge()" (input)="studentAge.set($any($event.target).valueAsNumber)"
+      placeholder="Age">
+    <br>
+    <input type="text" [value]="studentCourse()" (input)="studentCourse.set($any($event.target).value)"
+      placeholder="Course">
+    <br>
+    <input type="text" [value]="studentEmail()" (input)="studentEmail.set($any($event.target).value)"
+      placeholder="Email">
+    <br>
+    <input type="text" [value]="studentUsername()" (input)="studentUsername.set($any($event.target).value)"
+      placeholder="Username">
+    <br>
+    <input type="text" [value]="StudentPassword()" (input)="StudentPassword.set($any($event.target).value)"
+      placeholder="Password">
+    <br><br>
+    <button (click)="addStudent()">Add Student</button>
+  </div>
+  <hr>
+
+
+  <!-- List Students Area-->
+  <div *ngFor="let student of students" style="flex-wrap: wrap;">
+    <input [value]="student.name" (input)="student.name = $any($event.target).value">
+    <input type="number" [value]="student.age" (input)="student.age = $any($event.target).valueAsNumber">
+
+
+    <input [value]="student.course" (input)="student.course = $any($event.target).value">
+    <input [value]="student.email" (input)="student.email = $any($event.target).value">
+    <input [value]="student.username" (input)="student.username= $any($event.target).value">
+    <input [value]="student.password" (input)="student.password = $any($event.target).value">
+
+
+    <button
+      (click)="updateStudent(student.id, student.name,student.age,student.course,student.email,student.username,student.password)">Update</button>
+    <button (click)="deleteStudent(student.id)">Delete</button>
+  </div>
+</div>
